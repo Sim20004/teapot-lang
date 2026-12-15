@@ -4,6 +4,8 @@ This changelog records notable changes to TeapotLang. Entries are listed newest 
 
 # Unreleased
 
+* 2026-12-15: Checked that short, generated string literals retain spaces, punctuation and other token-like characters.
+
 * 2026-11-27: Audited and updated the project documentation to reflect the current compiler, semantic analyser, CLI, and development roadmap.
 * 2026-11-17: Applied Ruff cleanup and updated the pull-request template.
 * 2026-11-17: Added property-based tests for simple numeric literals.
