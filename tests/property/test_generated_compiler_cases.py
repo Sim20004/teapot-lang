@@ -93,6 +93,17 @@ def test_lexer_classifies_simple_numeric_literals_across_whitespace_boundaries(
     assert tokenised[-1].type == tokens.TokenType.EOF
 
 
+@pytest.mark.parametrize("length", range(4))
+def test_simple_string_literals_preserve_their_contents(length):
+    # Include token-like characters and spaces that matter inside quotes.
+    for chars in itertools.product("a0_ +;", repeat=length):
+        contents = "".join(chars)
+        literal, end = Lexer(f'"{contents}"').tokenise()
+        assert literal.type == tokens.TokenType.STRING
+        assert literal.value == contents
+        assert end.type == tokens.TokenType.EOF
+
+
 PRIMITIVE_DECLARATION_CASES = tuple(
     (datatype, literal, name)
     for datatype in sorted(tokens.TYPE_KEYWORDS)
