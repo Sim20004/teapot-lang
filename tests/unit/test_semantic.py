@@ -1,6 +1,7 @@
-from pytest import raises
+from pytest import mark, raises
 
 import teapot.teapot_ast as ast
+from teapot.errors import ReturnTypeMismatchError
 from teapot.lexer import Lexer
 from teapot.parser import Parser
 from teapot.semantic import SemanticAnalyser, SemanticError, Symbol, SymbolTable
@@ -552,6 +553,22 @@ def test_duplicate_variable_declarations():
 # *============================================================================*
 # *FUNCTION DECLARATION TESTS*
 # *============================================================================*
+
+
+@mark.parametrize(
+    ("declared", "expression"),
+    [("cui8", '"hello"'), ("cstr", "true")],
+)
+def test_function_rejects_incompatible_return_expression(declared, expression):
+    source = f"""
+        $MEM-GC
+        fc get_answer()!{declared} {{
+            exit {expression}.
+        }}
+    """
+    program = lex_and_parse(source)
+    with raises(ReturnTypeMismatchError, match=declared):
+        SemanticAnalyser(program, trace=False).analyse()
 
 
 def test_function_declaration_no_params():
