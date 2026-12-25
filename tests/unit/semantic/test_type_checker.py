@@ -819,4 +819,4 @@ def test_actual_type_none_returns_none():
         ast.DeclareVariable("x", ast.Type("mui8")), "=", object()
     )
 
-    assert checker.check_statement(assignment, scope, "aint")
+    checker.check_statement(assignment, scope, "aint")

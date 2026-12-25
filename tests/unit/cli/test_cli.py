@@ -16,7 +16,7 @@ from teapot.lexer import Lexer, LexerError
 from teapot.main import TeapotError
 from teapot.semantic import SemanticError
 
-REPO_ROOT = Path(__file__).resolve().parents[2]
+REPO_ROOT = Path(__file__).resolve().parents[3]
 SRC = REPO_ROOT / "src"
 
 
