@@ -1,4 +1,5 @@
 from teapot.errors.base import (
+    AssignmentTypeMismatchError,
     DuplicateDeclarationError,
     DuplicateDirectiveError,
     InvalidAssignmentError,
@@ -27,11 +28,11 @@ from teapot.errors.base import (
     UnknownNodeError,
     UnterminatedStringError,
     VoidDatatypeError,
-    AssignmentTypeMismatchError,
 )
 from teapot.errors.location import SourceLocation
 
 __all__ = [
+    "AssignmentTypeMismatchError",
     "DuplicateDeclarationError",
     "DuplicateDirectiveError",
     "InvalidAssignmentError",
@@ -61,5 +62,4 @@ __all__ = [
     "UnknownNodeError",
     "UnterminatedStringError",
     "VoidDatatypeError",
-    "AssignmentTypeMismatchError"
 ]

@@ -282,11 +282,12 @@ class TypeChecker:
             elif operator in ("<", ">", "<=", ">="):
                 if left in NUMERIC_BASES:
                     return "bln"
-            elif operator in ("==", "!=", "~="):
+            elif (
+                operator in ("==", "!=", "~=")
+                or operator in ("&&", "||")
+                and left == "bln"
+            ):
                 return "bln"
-            elif operator in ("&&", "||"):
-                if left == "bln":
-                    return "bln"
 
         raise TypeMismatchError(
             f"Cannot apply {operator} to {left_type} and {right_type} types."
@@ -343,7 +344,9 @@ class TypeChecker:
                 fail = statement.fail
                 self.check_body(fail.body, self.scope_of(fail, scope), expected_type)
             case ast.Assignment():
-                self.check_assignment(statement, self.scope_of(statement, scope), expected_type)
+                self.check_assignment(
+                    statement, self.scope_of(statement, scope), expected_type
+                )
             case _:
                 pass
 
