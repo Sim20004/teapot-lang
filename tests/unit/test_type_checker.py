@@ -785,3 +785,28 @@ def test_type_checker_check_statement_skips_return_without_expected_type():
 
     # Would raise if it were checked against a return type.
     checker.check_statement(ast.Return(ast.Literal("anything")), scope, None)
+
+def test_assignment_with_compatible_value():
+    scope = SymbolTable()
+    checker = TypeChecker(None, scope)
+
+    assignment = ast.Assignment(ast.DeclareVariable("x", ast.Type("mui8")), "=", ast.Literal(5))
+    checker.check_statement(assignment, scope, "aint")
+
+def test_assignment_with_incompatible_value():
+    scope = SymbolTable()
+    checker = TypeChecker(None, scope)
+
+    assignment = ast.Assignment(ast.DeclareVariable("x", ast.Type("mui8")), "=", ast.Literal("it's christmas today - merry christmas!!!"))
+    
+    with pytest.raises(TypeMismatchError, match="Cannot assign"):
+        checker.check_statement(assignment, scope, "aint")
+
+def test_actual_type_none_returns_none():
+    scope = SymbolTable()
+    checker = TypeChecker(None, scope)
+    
+    assignment = ast.Assignment(ast.DeclareVariable("x", ast.Type("mui8")), "=", object())
+
+    assert checker.check_statement(assignment, scope, "aint")
+
